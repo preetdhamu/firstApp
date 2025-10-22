@@ -1,45 +1,54 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  View, Text,
+  StyleSheet,
+  Button,
+  Alert
+  
+} from 'react-native';
+
+
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+
+const alert = (msg: string) => {
+  Alert.alert('Alert', msg);
+}
+
+
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <SafeAreaView style={styles.safeAreaSheet}>
+      <View>
+        <Text> Hello  </Text>
+        <Text> Hello  </Text>
+        <Text> Hello  </Text>
+         <Button title='CLick Me' onPress={() => { alert('Button Clicked') }} />
+        <Text> Hello  </Text>
+        <Text> Hello  </Text>
+        <Text> Hello  </Text>
+      </View>
+      <View style={styles.anoterViewSheet}>
+        <Text> Hello World  </Text>
+
+      </View>
+    </SafeAreaView>
+
+  )
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+const styles = 
+StyleSheet.create({
+  safeAreaSheet: {
+    flex: 1, backgroundColor: 'red'
   },
-});
+  anoterViewSheet:
+    { flex: 1, backgroundColor: 'green' },
+
+})
 
 export default App;
+
